@@ -1,0 +1,58 @@
+Day #2 of mastering golang
+
+What happened?
+
+Topics covered => Leetcode #1, #217
+
+Leetcode 1:
+
+TWO SUM
+
+Problem = find 2 elements from an array which adds up to a particular target and return their indices
+
+sample:
+nums = [2,4,3,6]
+target = 7
+
+answer = 4 + 3, i.e index 1 and 2
+
+intuition: 
+	bruteforce -> O(n^2) nested loop, not optimal
+
+	optimal solution -> using maps
+
+	checking whether the difference between target and current val in iteration is already present in the map, if not add, else return both indices
+	
+	here it goes:
+		seen := make(map[int]int) //declaring a new map
+		for i, val := range nums {
+			index, ok = seen[target - val]	//map syntax => value, exists
+			if ok {
+				return []int{index, i} 
+			}
+			seen[val] = i //adding value to the map for next iter
+		}
+		return nil
+
+
+Pretty optimized
+
+
+
+Leet#217 -> Duplicate Elements
+
+Problem: return true if there are duplicate elements in an array, else return false
+
+Intuition: same as Two Sum, check if the element is in the map, if so, here return true
+
+seen = make(map[int]bool)
+for _,value := range nums{
+	if seen[value] {
+		return true
+	}
+	seen[num] = true
+}
+return false
+
+Intuition: once an element is seen, mark it as true and next time if it pops up again, return true. else end of loop => false
+
